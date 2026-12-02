@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shelfwell — will the shelf sag, and how many brackets?</title>
+<meta name="description" content="Put in a shelf's size, what it's made of and what goes on it, and Shelfwell works out how many brackets it needs and how far it would dip in the middle, drawn to scale. With Brack the bracket." />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232e6b74'/%3E%3Crect x='6' y='9' width='20' height='4' rx='1' fill='%23e8d3a8'/%3E%3Cpath d='M9 13 l0 10 l7 0 l0 -2 l-5 0 l0 -8 z' fill='%23cfe0e2'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="top">
+  <h1>Shelfwell</h1>
+  <p class="lede">Will the shelf sag? Put in its size, what it's made of and what goes on it, and Shelfwell works out how many brackets it needs and how far it would dip in the middle, drawn to scale.</p>
+</header>
+
+<main class="wrap">
+  <form id="form" class="panel" autocomplete="off">
+    <fieldset>
+      <legend>The shelf</legend>
+      <div class="grid">
+        <label>Length<input id="length" inputmode="decimal" placeholder="90" /></label>
+        <label>Measured in
+          <select id="unit"><option value="cm" selected>cm</option><option value="m">metres</option><option value="mm">mm</option><option value="ft">feet</option></select>
+        </label>
+        <label>Depth front to back (mm)<input id="depth" inputmode="decimal" placeholder="200" /></label>
+        <label>Thickness (mm)<input id="thick" inputmode="decimal" placeholder="18" /></label>
+        <label>Made of
+          <select id="material">
+            <option value="pine" selected>pine / softwood</option>
+            <option value="hardwood">oak / hardwood</option>
+            <option value="plywood">plywood</option>
+            <option value="mdf">MDF</option>
+            <option value="chipboard">chipboard / flat-pack</option>
+            <option value="glass">glass</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">Thickness is the one that counts — a shelf stiffens on its thickness far faster than on its depth. A bare timber board is stiffer than the same board in MDF or flat-pack chipboard.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>What goes on it</legend>
+      <div class="grid">
+        <label>Roughly
+          <select id="load">
+            <option value="light">light — photos, ornaments</option>
+            <option value="medium" selected>medium — jars, boxes</option>
+            <option value="books">books, packed</option>
+            <option value="heavy">heavy — records, tools</option>
+          </select>
+        </label>
+        <label>Or exact weight (kg)<input id="weight" inputmode="decimal" placeholder="optional" /></label>
+      </div>
+      <label class="check"><input id="firm" type="checkbox" /> Hold it dead firm (no dip at all)</label>
+      <p class="hint">Pick the closest sort of load, or put in the total weight if you know it. The firm setting packs the brackets closer so there's no dip you could ever see; left off, a hair of dip you'd never notice is allowed.</p>
+    </fieldset>
+  </form>
+
+  <section id="out" class="panel out" aria-live="polite"></section>
+</main>
+
+<div id="brack-dock" class="brack-dock">
+  <button id="brack" class="brack" data-mood="calm" aria-describedby="brack-bubble" type="button" title="Brack the bracket">
+    <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+      <rect x="14" y="16" width="34" height="8" rx="2" fill="#e8d3a8"/>
+      <rect x="14" y="16" width="34" height="8" rx="2" fill="none" stroke="#b98f4e" stroke-width="1.5"/>
+      <path d="M18 24 l0 24 l16 0 l0 -4 l-12 0 l0 -20 z" fill="#cfe0e2"/>
+      <path d="M18 24 l0 24 l16 0 l0 -4 l-12 0 l0 -20 z" fill="none" stroke="#2e6b74" stroke-width="2"/>
+      <circle class="eye" cx="24" cy="33" r="2.8" fill="#214a50"/>
+      <circle class="eye" cx="31" cy="33" r="2.8" fill="#214a50"/>
+      <path class="mouth" d="M23 39 q4.5 4 9 0" stroke="#214a50" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div id="brack-bubble" class="brack-bubble" role="status" aria-live="polite"></div>
+  <button id="brack-hide" class="brack-hide" type="button" aria-label="Hide Brack">×</button>
+</div>
+
+<footer class="foot">
+  <p>The dip is worked out with the standard loaded-beam formula (dip = 5·w·span⁴ / 384·E·I), the same one a woodworker's sagulator uses: it rises with the span to the fourth power and the weight, and falls with the material's stiffness and the shelf's thickness cubed. A firm shelf is held to a dip under its span over 600 (the "no visible sag" line, about half a millimetre over 300 mm); the everyday setting allows span over 360. The material stiffness figures are typical published values and vary with grade and how dry the timber is, and a span carried on three or more brackets actually dips a touch less than this single-span sum, so the result is a safe-side planning guide — check anything structural, and any glass shelf, against a proper load table.</p>
+</footer>
+
+<script src="src/core.js"></script>
+<script src="src/app.js"></script>
+<script src="src/brack.js"></script>
+</body>
+</html>
