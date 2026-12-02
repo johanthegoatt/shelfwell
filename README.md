@@ -31,6 +31,10 @@ Thickness is cubed, so it matters far more than depth: stepping an 18 mm board u
 
 The single-span model is on the safe side: a shelf carried on three or more brackets behaves as one continuous beam and dips a little less than each span on its own, and the small overhangs past the end brackets pull the middle up a touch. Material stiffness figures are typical published values and vary with grade and moisture, so the result is a planning guide, not a structural calculation — check anything load-bearing, and any glass shelf, against a proper load table.
 
+## A worked example
+
+A 900 mm pine shelf, 200 mm deep and 18 mm thick, loaded with books (about 30 kg over the metre), dips roughly 1.2 mm in the middle on two brackets — firm, with no dip you'd notice. The same shelf in MDF is far less stiff and dips about 2.9 mm on two brackets, so Shelfwell moves to three, bringing it back under a fifth of a millimetre. Step the pine board up from 18 mm to 25 mm and the dip more than halves, because thickness counts three times over.
+
 ## Run it
 
 Open `index.html` in a browser. No build, no server, no accounts.
