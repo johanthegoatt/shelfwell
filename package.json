@@ -1,0 +1,8 @@
+{
+  "name": "shelfwell",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Will the shelf sag? Put in its size, what it's made of and what goes on it, and Shelfwell works out how many brackets it needs and how far it would dip in the middle, drawn to scale. Runs in the browser. With Brack the bracket.",
+  "scripts": { "test": "node --test" },
+  "license": "MIT"
+}
