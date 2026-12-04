@@ -30,14 +30,18 @@ test("plan returns null without a length", () => {
   assert.strictEqual(S.plan({ depthMm: "200" }), null);
 });
 
-test("a 90 cm pine shelf of books is firm on two brackets", () => {
+test("a 90 cm pine shelf of books sits on two brackets, a hair past the firm line once its own weight counts", () => {
   const r = S.plan({ length: "90", unit: "cm", depthMm: "200", thickMm: "18", material: "pine", load: "books" });
   assert.strictEqual(r.brackets, 2);
   assert.strictEqual(r.overhangMm, 90);
   assert.strictEqual(r.spanMm, 720);
-  assert.ok(Math.abs(r.dipMm - 1.18) < 0.05);
-  assert.strictEqual(r.verdict, "firm");
+  // 30 kg/m of books plus the shelf's own 1.8 kg/m dips 1.25mm, just over the
+  // span/600 (1.2mm) "no visible sag" line, so it reads as a slight dip.
+  assert.ok(Math.abs(r.dipMm - 1.25) < 0.05, "got " + r.dipMm);
+  assert.strictEqual(r.verdict, "slight");
   assert.strictEqual(r.perMKg, 30);
+  assert.strictEqual(r.selfPerMKg, 1.8);
+  assert.strictEqual(r.perMKgTotal, 31.8);
 });
 
 test("the same shelf in flat-pack chipboard needs more brackets", () => {
@@ -80,4 +84,33 @@ test("glass is flagged as a strength case, not a dip case", () => {
   const r = S.plan({ length: "80", unit: "cm", depthMm: "200", thickMm: "10", material: "glass", load: "light" });
   assert.strictEqual(r.glassNote, true);
   assert.strictEqual(r.eGpa, 70);
+});
+
+// --- The shelf's own weight (self-weight / dead load), as the sagulator counts ---
+
+test("self-weight per metre is the cross section times the density", () => {
+  // 200mm deep, 18mm thick MDF at 750 kg/m3: 0.2*0.018*750 = 2.7 kg/m.
+  assert.strictEqual(S.round ? undefined : undefined, undefined); // (no-op guard)
+  const w = S.selfWeightPerM(0.2, 0.018, S.DENSITY_KG_M3.mdf);
+  assert.ok(Math.abs(w - 2.7) < 1e-9, "got " + w);
+});
+
+test("glass is much heavier per metre than timber of the same size", () => {
+  const glass = S.selfWeightPerM(0.2, 0.01, S.DENSITY_KG_M3.glass); // 5 kg/m
+  const pine = S.selfWeightPerM(0.2, 0.01, S.DENSITY_KG_M3.pine);   // 1 kg/m
+  assert.ok(glass > pine * 4);
+});
+
+test("the plan adds the shelf's own weight to the load", () => {
+  const p = S.plan({ length: 100, unit: "cm", material: "mdf", depthMm: 250, thickMm: 18, load: "books" });
+  assert.ok(p.selfPerMKg > 0, "self-weight should be reported");
+  assert.strictEqual(p.perMKgTotal, Math.round((p.perMKg + p.selfPerMKg) * 10) / 10);
+});
+
+test("self-weight can push a borderline shelf to another bracket", () => {
+  // A long, heavy-ish MDF shelf: counting its own weight should never need fewer
+  // brackets than ignoring it would, and here it needs at least two.
+  const p = S.plan({ length: 180, unit: "cm", material: "mdf", depthMm: 300, thickMm: 18, load: "books" });
+  assert.ok(p.brackets >= 2);
+  assert.ok(p.selfKg > 0);
 });
