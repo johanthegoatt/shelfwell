@@ -63,6 +63,25 @@
     heavy: 45    // vinyl records, heavy kitchen, tools
   };
 
+  // How heavy each material is, in kilograms per cubic metre. The shelf bends
+  // under its own weight before anything is put on it, and for a dense or thick
+  // board over a long span that is a real part of the sag, so the sagulator sum
+  // counts it. Typical mid-range published densities.
+  var DENSITY_KG_M3 = {
+    pine: 500,
+    hardwood: 700,
+    plywood: 680,
+    mdf: 750,
+    chipboard: 650,
+    glass: 2500
+  };
+
+  // The shelf's own weight per metre of its length, in kilograms: the cross
+  // section (depth across by thickness) times the material's density.
+  function selfWeightPerM(depthM, thickM, densityKgM3) {
+    return depthM * thickM * densityKgM3;
+  }
+
   function num(v) {
     var n = typeof v === "number" ? v : parseFloat(String(v == null ? "" : v).replace(",", "."));
     return isFinite(n) ? n : NaN;
@@ -125,7 +144,11 @@
     var perM;
     if (totalKg > 0) perM = totalKg / L;
     else perM = LOAD_KG_PER_M[input.load] || LOAD_KG_PER_M.medium;
-    var wPerM = perM * G; // newtons per metre
+
+    // The shelf carries its own weight too, so add it to what you put on it.
+    var density = DENSITY_KG_M3[material] || DENSITY_KG_M3.pine;
+    var selfKgPerM = selfWeightPerM(depthM, thickM, density);
+    var wPerM = (perM + selfKgPerM) * G; // newtons per metre, load plus self-weight
 
     // How firm the owner wants it: "firm" holds the dip to span/600 (no visible
     // sag), "ok" to span/360 (a slight dip you'd not notice day to day).
@@ -179,6 +202,9 @@
       load: totalKg > 0 ? "custom" : (input.load || "medium"),
       perMKg: round1(perM),
       totalKg: round1(perM * L),
+      selfPerMKg: round1(selfKgPerM),
+      selfKg: round1(selfKgPerM * L),
+      perMKgTotal: round1(perM + selfKgPerM),
       firm: !!input.firm,
       brackets: chosen,
       overhangMm: Math.round(oMm),
@@ -198,9 +224,11 @@
     toM: toM,
     momentOfArea: momentOfArea,
     dip: dip,
+    selfWeightPerM: selfWeightPerM,
     spanBetween: spanBetween,
     plan: plan,
     E_GPA: E_GPA,
-    LOAD_KG_PER_M: LOAD_KG_PER_M
+    LOAD_KG_PER_M: LOAD_KG_PER_M,
+    DENSITY_KG_M3: DENSITY_KG_M3
   };
 });
