@@ -125,6 +125,8 @@
 
     notes.push('<div class="note"><b>Thickness beats width:</b> a shelf dips on its thickness cubed, so stepping an 18 mm board up to 22 or 25 mm stiffens it far more than making it deeper. A deeper shelf carries more but does not sag less.</div>');
 
+    notes.push('<div class="note"><b>Its own weight counts:</b> this board weighs about ' + r.selfPerMKg + ' kg per metre (' + r.selfKg + ' kg across its length), and that is in the dip above before you put anything on it. A dense or thick board over a long span sags on its own weight alone, which is why the sum adds it to the ' + r.perMKg + ' kg per metre you load on.</div>');
+
     notes.push('<div class="note"><b>Fixing to the wall:</b> on a stud or plasterboard wall, try to land the brackets on the studs (usually 400 mm apart) so the screws bite into timber; where one falls on bare plasterboard, use a heavy-duty cavity anchor rated for the share of the load. On masonry, plug and screw into the brick, not the mortar line.</div>');
 
     if (r.overhangWarn) {
